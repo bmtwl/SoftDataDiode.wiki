@@ -17,9 +17,8 @@ For a one-pager with setup and usage, see the [main README](https://github.com/b
 - [Troubleshooting Guide](Troubleshooting-Guide)
 
 ## Advanced Topics
-- [Architecture](Architecture)
 - [Deployment Scenarios](Deployment-Scenarios)
-- [Testing and Verification](Testing-and-Verification)
+- [Architecture](Architecture)
 
 ## Contributing to Documentation
 
