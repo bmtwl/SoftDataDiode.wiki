@@ -9,6 +9,7 @@ For a one-pager with setup and usage, see the [main README](https://github.com/b
 ## Basics
 - [Install Guide](Install)
 - [Configuration](Configuration)
+- [OS Specific Configs](OS-Specific-Configs)
 
 ## General Usage
 - [Security Model and Hardening](Security-Model-and-Hardening)
