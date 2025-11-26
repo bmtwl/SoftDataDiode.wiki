@@ -101,7 +101,7 @@ Freshness monitoring tracks time since last received frame with three states: Li
 
 There is some intelligence built into the web page served to clients that pauses fetching and rendering of frames when the browser window is tabbed out or minimized. No point in putting load on the server for images no one will see.
 
-### Example Implementation Sequence Diagram (Web page capture to cloud VPS)
+## Example Implementation Sequence Diagram (Web page capture to cloud VPS)
 ```mermaid
 sequenceDiagram
     participant W as Web Server
