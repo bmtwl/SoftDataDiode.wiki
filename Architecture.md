@@ -117,10 +117,10 @@ sequenceDiagram
         S->>S: Capture Screenshot
         S->>S: JPEG Encode + Fragment
         S->>S: Encrypt with Fernet
-        S->>F: Send UDP Packets (SNAT)
+        S->>F: Send UDP Packets (No listening port)
     end
 
-    F->>V: Forward UDP Packets (One-way only)
+    F->>V: Forward UDP Packets (SNAT. One-way only)
 
     loop UDP Packet Processing
         V->>R: Receive UDP Packet
