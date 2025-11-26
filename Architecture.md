@@ -101,4 +101,43 @@ Freshness monitoring tracks time since last received frame with three states: Li
 
 There is some intelligence built into the web page served to clients that pauses fetching and rendering of frames when the browser window is tabbed out or minimized. No point in putting load on the server for images no one will see.
 
+### Example Implementation Sequence Diagram (Web page capture to cloud VPS)
+```mermaid
+sequenceDiagram
+    participant W as Web Server
+    participant S as Data Diode Sender
+    participant F as Corporate Firewall
+    participant V as Cloud VPS
+    participant R as Data Diode Receiver
+    participant C as Caddy Server
+    participant U as External User
+
+    loop Every Capture Interval
+        W->>S: Generate HTML Content
+        S->>S: Capture Screenshot
+        S->>S: JPEG Encode + Fragment
+        S->>S: Encrypt with Fernet
+        S->>F: Send UDP Packets (SNAT)
+    end
+
+    F->>V: Forward UDP Packets (One-way only)
+
+    loop UDP Packet Processing
+        V->>R: Receive UDP Packet
+        R->>R: Decrypt Packet
+        R->>R: Reassemble Frame Fragments
+        R->>R: Buffer Frame
+    end
+
+    loop Serve Client Images
+        U->>C: HTTPS Request (with Basic Auth)
+        C->>R: Forward Request
+        R->>C: Stream JPEG Frames
+        C->>U: Serve Image Stream
+    end
+
+    Note over W,R: No return path. SNAT blackholed
+    Note over U,C: HTTPS Traffic only. Login Protected
+```
+
 - Return to the [main README](https://github.com/bmtwl/SoftDataDiode/blob/main/README.md) for basic usage
